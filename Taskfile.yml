@@ -2,22 +2,22 @@ version: "3"
 
 tasks:
   new:
-    desc: "Neuen Tag anlegen und Input laden: task new -- 8"
+    desc: "Create a day and fetch its input: task new -- 8"
     cmds:
       - ./scripts/new-day.sh {{.CLI_ARGS}}
 
   run:
-    desc: "Tag lösen (Release-Build): task run -- 8"
+    desc: "Solve a day (release build): task run -- 8"
     cmds:
       - cargo run --release --bin day$(printf "%02d" {{.CLI_ARGS}})
 
   test:
-    desc: "Tests eines Tages, ohne Argument alle: task test -- 8"
+    desc: "Run a day's tests, or all without an argument: task test -- 8"
     cmds:
       - cargo test {{if .CLI_ARGS}}--bin day$(printf "%02d" {{.CLI_ARGS}}){{end}} -- --include-ignored
 
   check:
-    desc: "Formatierung, Clippy und Tests wie in der CI"
+    desc: "Formatting, Clippy and tests, same as CI"
     cmds:
       - cargo fmt --check
       - cargo clippy --all-targets -- -D warnings

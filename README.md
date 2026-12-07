@@ -1,47 +1,47 @@
 # Advent of Code 2026 in Rust 🦀🎄
 
-Meine Lösungen für [Advent of Code 2026](https://adventofcode.com/2026), geschrieben, um Rust zu lernen.
+My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written to learn Rust.
 
-## Aufbau
+## Layout
 
 ```
-src/lib.rs          gemeinsame Helfer (read_input)
-src/bin/dayXX.rs    eine eigenständige Binary pro Tag, mit part1, part2 und Tests
-templates/day.rs    Vorlage für neue Tage
-scripts/new-day.sh  legt einen Tag an und lädt das Input
-inputs/             Puzzle-Inputs (nicht im Repo, siehe unten)
+src/lib.rs          shared helpers (read_input)
+src/bin/dayXX.rs    one standalone binary per day, with part1, part2 and tests
+templates/day.rs    template for new days
+scripts/new-day.sh  creates a day and downloads its input
+inputs/             puzzle inputs (not committed, see below)
 ```
 
-## Ablauf pro Tag
+## Workflow per day
 
-1. Tag anlegen: `task new -- 8` (oder `./scripts/new-day.sh 8`).
-   Das erzeugt `src/bin/day08.rs` und lädt `inputs/day08.txt`, wenn `AOC_SESSION` gesetzt ist.
-2. Das Beispiel aus der Aufgabe in `EXAMPLE` einfügen, das erwartete Ergebnis in den Test schreiben
-   und das `#[ignore]` entfernen.
-3. `task test -- 8` (bzw. `cargo test --bin day08`) so lange, bis der Test grün ist.
-4. Mit dem echten Input lösen: `task run -- 8` (bzw. `cargo run --release --bin day08`).
-5. Für Teil 2 dasselbe noch einmal.
+1. Create the day: `task new -- 8` (or `./scripts/new-day.sh 8`).
+   This creates `src/bin/day08.rs` and downloads `inputs/day08.txt` if `AOC_SESSION` is set.
+   For a day that already exists, it only fetches the missing input.
+2. Paste the puzzle's example into `EXAMPLE`, put the expected answer into the test
+   and remove the `#[ignore]`.
+3. Run `task test -- 8` (or `cargo test --bin day08`) until the test passes.
+4. Solve it with the real input: `task run -- 8` (or `cargo run --release --bin day08`).
+5. Repeat for part 2.
 
-Vor dem Commit: `task check` (`cargo fmt`, `cargo clippy`, `cargo test`), die CI macht dasselbe.
+Before committing: `task check` (`cargo fmt`, `cargo clippy`, `cargo test`); CI runs the same.
 
-## Input automatisch laden
+## Fetching inputs automatically
 
-Advent of Code bittet darum, die persönlichen Inputs nicht zu veröffentlichen,
-deshalb ignoriert `.gitignore` den Ordner `inputs/`.
+Advent of Code asks not to publish personal inputs, so `.gitignore` excludes `inputs/`.
 
-Zum automatischen Laden den Wert des Cookies `session` von adventofcode.com
-(Browser-Entwicklertools → Speicher/Cookies) in eine `.env` eintragen:
+To download inputs automatically, put the value of the `session` cookie from adventofcode.com
+(browser dev tools → storage/cookies) into a `.env`:
 
 ```bash
 cp .env.example .env
 # AOC_SESSION=53616c7465645f5f...
 ```
 
-Die `.env` ist ebenfalls ignoriert.
+`.env` is ignored as well.
 
-## Nützlich beim Lernen
+## Learning resources
 
-- [The Rust Book](https://doc.rust-lang.org/book/) und [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
-- [`std`-Doku](https://doc.rust-lang.org/std/), vor allem `str` (`lines`, `split`, `parse`), `Iterator`, `HashMap`, `HashSet`, `VecDeque`
-- `cargo clippy` schlägt oft die idiomatischere Schreibweise vor
-- Abhängigkeiten nach Bedarf mit `cargo add` (z. B. `itertools`, `regex`)
+- [The Rust Book](https://doc.rust-lang.org/book/) and [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
+- [`std` docs](https://doc.rust-lang.org/std/), especially `str` (`lines`, `split`, `parse`), `Iterator`, `HashMap`, `HashSet`, `VecDeque`
+- `cargo clippy` often suggests the more idiomatic way to write something
+- Add dependencies as needed with `cargo add` (e.g. `itertools`, `regex`)
